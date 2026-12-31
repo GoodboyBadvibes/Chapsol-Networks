@@ -15,8 +15,8 @@ const config: Config = {
       },
     },
     colors:{
-      'standard':'#8D573D',
-      'standarddark':'#663f2c',
+      'standard':'#ff8a00',
+      'standarddark':'#bd460e',
       'backdark':'rgb(36,36,36)'
     }
   },
