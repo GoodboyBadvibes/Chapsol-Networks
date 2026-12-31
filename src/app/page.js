@@ -1,110 +1,33 @@
-'use client'
-
-import Image from "next/image";
-import React, { useEffect } from "react";
-import Button from "./components/Button";
-import style from "./Styles/home.module.css"
-import Products from "./components/Products"
-import Testimonial from "./components/Testimonial"
-import Communication from "./components/communication"
-import Footer from "./components/Footer"
-import Gallery from './components/Gallery'
-
-import AOS from 'aos';
-import 'aos/dist/aos.css'
-
+'use client';
+import { useState } from 'react';
+import Image from 'next/image';
+const services = [
+    ['ri-code-s-slash-line', 'Software development', 'Purpose-built software. Real business impact.', 'Web and mobile applications designed around your people, processes, and next stage of growth.'],
+    ['ri-global-line', 'Communications & networking', 'Keep your business connected.', 'Reliable communication and network solutions that bring your teams, systems, and customers closer together.'],
+    ['ri-stack-line', 'ICT integration', 'Make your technology work together.', 'Connect your tools and infrastructure into a cohesive ecosystem that makes everyday work simpler.'],
+    ['ri-lightbulb-flash-line', 'Advisory & consultancy', 'Move forward with a clear plan.', 'Practical technology guidance to turn your business ambitions into action.']
+];
+const products = [
+    ['OVS Studio', 'E-COMMERCE', 'Your business. Open for opportunity.', 'Online Vendor Stall brings your business into the digital marketplace. Discover a platform built to help vendors showcase products and connect with customers.', 'ri-store-2-line'],
+    ['E-voting', 'DIGITAL PARTICIPATION', 'Give every voice a place.', 'Bring voting online with a platform designed to support participation and efficient decision-making within your organisation.', 'ri-checkbox-circle-line'],
+    ['What’s next', 'IN DEVELOPMENT', 'More possibilities are on the way.', 'We’re exploring campaign tools, community websites, virtual tourism, and call centres. Talk to us about what your organisation needs.', 'ri-sparkling-line']
+];
+const Arrow = () => <span aria-hidden="true">↗</span>;
 export default function Home() {
-
-
-  useEffect(() => {
-    AOS.init(
-      {
-        duration:3000,
-        delay:100
-      }
-    )
-   }, [])
-  
-
-  return (
-    <>
-    <main className=" section " > {/**/}
-      <div id="home"></div>
-      <div className=" py-5 sm:pt-20 md:pt-24 lg:pt-28 sm:pb-14 "> {/* There existed a general padding here before the product designer brought up some sort of annoying redesign which resulted in removing general padding and instead giving the standard padding to each component on this page... the padding is a set of tailwind classes : " px-5 sm:px-10 md:px-20 "*/}
-        <div className={" sm:flex justify-between items-center  px-5 sm:px-10 md:px-20 py-32 "+style.introBanner}>
-          <div className={"lg:w-1/2 xl "+ style.bannerText} style={{color:'white'}} data-aos="fade-zoom-in">
-            <h1 className={style.header+" pb-11"}>Empower your Business with intuitive software solutions </h1>
-            <h2 className={style.content+" pb-11"}>Software Development, Communications and Networking, ICT Integration, Advisory and Consultancy </h2>
-            <Button text={"Book a call"} styl={{backgroundColor:' white', color:' #8D573D'}} />
-          </div>
-
-          {/* This is a former image, product designer be stressing me
-            <div className={style.headerImage+ " lg:w-1/2"} data-aos="fade-up" data-aos-duration="1000">
-            <Image alt="" src={"/Image1.png"} width={666.5} height={717.44} />
-          </div> */}
-         </div>
-
-        <div className=" px-5 sm:px-10 md:px-20 pt-32 " data-aos="fade-up" data-aos-delay="100" data-aos-duration="1500">
-          <h1 className={style.header+" pb-5 sm:pb-11 pt-5 sm:pt-10 section "} id="about" style={{scrollMarginTop:'100px'}} >About Us</h1>
-          <h1  className={style.content+" pb-12"}> We're a 21st Century information and Communication technology driven firm with unparalleled commitment in the use and deployment of cutting edge technological solutions to ensure the utmost satisfaction and profitability of our clients and stakeholders all over the Globe. Our Specialized Services which includes but not limited to Software Development, Communications and Networking, ICT Integration, Advisory and Consultancy forms the core of our bond and commitment to our clients.</h1>
-          <h1  className={style.content+" pb-36"}> Our team of Vibrant and Visionary tech professionals are consistently saddled with the mission of delivering Our Core Objectives and Goals anytime, anywhere. We're committed to ensuring maximum compliance and adherence to global best practices and standards as we deliver and discharge our corporate goals. We believe in healthy social inclusion as well as in the creation of a healthy environment and work atmosphere that enhancesPotentials, Dreams to be fully harnessed and realized. Our unalloyed commitment to our Core Values of Excellence, Loyalty, Innovations is our passport and ticket to Global Relevance as we use technology to improve the Human Experience. </h1>
-        </div>
-        <div className={' block sm:flex items-start justify-between px-5 sm:px-10 md:px-20 pb-5 sm:pb-32  pt-24 sm:pt-48 bg-standard'} style={{color: 'white'}}>
-          <div className={" "+style.misandvis}>
-            <h1 className={style.header+ ' pb-5 sm:pb-11 section '}>Our Mission</h1>
-            <h1 className={style.content+" pb-24 sm:pb-0 "}>
-              Our mission is to render a safe and transparent platform for Peer to Peer transactions by safeguarding both buyers and sellers through our systematic cryptocurrency escrow and payment services. We aim to build trust, reduce risks, and facilitate seamless cryptocurrency transactions.
-            </h1>
-          </div>
-          <div className={" "+style.misandvis}>
-            <h1 className={style.header+ ' pb-5 sm:pb-11  section '}>Our Vision</h1>
-            <h1 className={style.content+" "}>
-              Additionally, we are committed  to informing our users about the best practices, empowering them with the knowledge needed to make informed decisions during their Peer to Peer cryptocurrency transactions.
-            </h1>
-          </div>
-        </div>
-         <div className=" px-5 sm:px-10 md:px-20 "  data-aos="fade-up" data-aos-delay="100" data-aos-duration="1500">
-          <h1 className={style.header+" pb-5 sm:pb-11 pt-20 sm:pt-40"}>Our Products</h1>
-          <h1  className={style.content+" pb-11"}> At Chapsol Networks, we pride ourselves on delivering cutting-edge solutions tailored to meet the diverse needs of our clients. Our range of products encompasses innovative solutions designed to enhance connectivity, efficiency, and productivity across various industries.</h1>
-         </div>
-      </div>
-
-        
-
-      <div className=" section " id="products" style={{scrollMarginTop:'25px'}} >
-        <Products />
-      </div>
-
-      <div className=" section " id="testimonials">
-         
-         <Testimonial  />
-      </div>
-          <div className=" pb-32" >
-            <div className="px-5 sm:px-10  md:px-20 ">
-              <h1 className= {style.header + " text-center py-28 sm:py-28"} >Brands We have worked with</h1>
-            </div>
-
-            <div className={' flex flex-wrap gap-5 justify-around items-center py-6 overflow-hidden'+style.sponsors} style={{backgroundColor:'linear-gradient(to right,rgba(156,91,218,0.8),rgba(156,91,218,0.6))',opacity:"50%"}}>
-              <Image src={'/unizik.png'} alt="" width={240} height={43}/>
-              <Image src={'/upperlink.png'} alt="" width={240} height={43}/>
-              {/* <Image src={'/upperlink.png'} alt="" width={240} height={43}/>
-              <Image src={'/unizik.png'} alt="" width={240} height={43}/> */}
-            </div>
-          </div>
-
-          <div id="contact">
-
-         <Communication />
-         </div>
-
-        <div className=" px-5 sm:px-10 md:px-20     py-36">
-          <Gallery />
-        </div>
-         <Footer />
-    </main>
-        
-        
-    </>
-
-  )
+    const [active, setActive] = useState(0);
+    const product = products[active];
+    return <><main id="home">
+ <section className="hero"><div className="hero-grid" aria-hidden="true"/><div className="container hero-content"><p className="eyebrow"><span className="status-dot"/> TECHNOLOGY. WITH POSSIBILITY.</p><h1>Big ideas.<br />Connected systems.<br /><span>Better business.</span></h1><div className="hero-bottom"><p>Turn your next ambition into your everyday advantage. We build software, connect businesses, and make technology work for you.</p><div className="hero-actions"><a className="button orange" href="#contact">Let’s build something <Arrow /></a><a className="text-link light" href="#services">Explore our solutions <span aria-hidden="true">↓</span></a></div></div><div className="hero-footnote"><span>SOFTWARE DEVELOPMENT</span><span>COMMUNICATIONS & NETWORKING</span><span>ICT INTEGRATION</span><span>ADVISORY & CONSULTANCY</span></div></div><div className="orbit orbit-one" aria-hidden="true"/><div className="orbit orbit-two" aria-hidden="true"/></section>
+ <section className="partners container" aria-label="Brands we have worked with"><p>Good company.<br /><strong>Great connections.</strong></p><div><Image src="/unizik.png" alt="Nnamdi Azikiwe University" width={220} height={65}/><Image src="/upperlink.png" alt="Upperlink" width={190} height={60}/></div><span>Building relationships.<br />Creating lasting value.</span></section>
+ <section id="services" className="section-pad solutions"><div className="container"><div className="section-heading"><div><p className="eyebrow">WHAT WE DO</p><h2>Your challenges.<br /><span>Our next solution.</span></h2></div><p>From the first conversation to the final connection, we help you put the right technology to work.</p></div><div className="service-grid">{services.map(([icon, name, title, description], i) => <article className="service-card" key={name}><div className="card-top"><i className={icon} aria-hidden="true"/><span>0{i + 1}</span></div><p className="card-label">{name}</p><h3>{title}</h3><p>{description}</p><a className="text-link" href={`mailto:sales@chapsolnetworks.com?subject=${encodeURIComponent(name + ' enquiry')}`}>Let’s talk <Arrow /></a></article>)}</div></div></section>
+ <section className="section-pad" id="products"><div className="container"><div className="section-heading"><div><p className="eyebrow">BUILT BY CHAPSOL</p><h2>Ideas made useful.</h2></div><p>Products that bring people, businesses, and opportunities together.</p></div><div className="product-tabs" role="tablist" aria-label="Our products">{products.map((p, i) => <button key={p[0]} id={`product-tab-${i}`} role="tab" aria-selected={active === i} aria-controls="product-panel" onClick={() => setActive(i)} onKeyDown={e => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+        e.preventDefault();
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? products.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : products.length - 1)) % products.length;
+        setActive(next);
+        document.getElementById(`product-tab-${next}`).focus();
+    } }} tabIndex={active === i ? 0 : -1}>{p[0]}<Arrow /></button>)}</div><div className="product-panel" id="product-panel" role="tabpanel" aria-labelledby={`product-tab-${active}`} tabIndex={0}><div className="product-copy"><p className="eyebrow">{product[1]}</p><h3>{product[2]}</h3><p>{product[3]}</p><a className="button dark" href={`mailto:sales@chapsolnetworks.com?subject=${encodeURIComponent(product[0] + ' enquiry')}`}>Ask about {active === 2 ? 'our roadmap' : product[0]} <Arrow /></a></div><div className="product-art" aria-hidden="true"><div className="art-orbit"/><div className="product-symbol"><i className={product[4]}/><span>{active === 0 ? 'OVS' : active === 1 ? 'Your voice matters.' : 'Next starts here.'}</span><small>{active === 0 ? 'ONLINE VENDOR STALL' : 'BUILT FOR PEOPLE'}</small></div><span className="floating-label label-one">{active === 0 ? 'Connect with customers' : 'People. Connected.'}</span><span className="floating-label label-two"><i className="ri-check-line"/> Made for your business</span></div></div></div></section>
+ <section className="about-section section-pad" id="about"><div className="container about-grid"><div className="about-image"><Image src="/Gallery1.png" alt="A modern collaborative workspace" width={700} height={700}/><span>PEOPLE AT THE HEART.<br />TECHNOLOGY AT THE CORE.</span></div><div className="about-copy"><p className="eyebrow">THE CHAPSOL WAY</p><h2>Technology moves fast.<br /><span>We move with you.</span></h2><p>We’re an information and communications technology firm with a simple belief: technology should improve the human experience.</p><p>Our team brings software development, networking, integration, and advisory expertise together to help businesses turn challenges into possibilities.</p><div className="values"><span>Excellence</span><span>Loyalty</span><span>Innovation</span></div><a className="text-link" href="#contact">Meet your next technology partner <Arrow /></a></div></div></section>
+ <section className="process section-pad"><div className="container"><p className="eyebrow">FROM AMBITION TO ACTION</p><h2>A better way forward.<br />Built together.</h2><div className="process-grid">{[['01', 'Understand', 'We start with your goals, listen to your challenges, and find where technology can make a difference.'], ['02', 'Build & connect', 'We bring the right expertise together to develop and integrate a solution around your business.'], ['03', 'Move forward', 'We help you put your solution to work, with a focus on usability, collaboration, and lasting value.']].map(([n, title, text]) => <div key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></div>)}</div></div></section>
+ <section className="contact-section section-pad" id="contact"><div className="container contact-grid"><div><p className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Let’s make<br /><span>what’s next.</span></h2><p>Have an idea, a challenge, or a question?<br />We’d love to hear it.</p><a className="button dark" href="mailto:sales@chapsolnetworks.com">Start a conversation <Arrow /></a></div><div className="contact-details"><a href="mailto:sales@chapsolnetworks.com"><span>SALES & PROJECT ENQUIRIES</span><strong>sales@chapsolnetworks.com</strong><Arrow /></a><a href="mailto:it@chapsolnetworks.com"><span>TECHNICAL SUPPORT</span><strong>it@chapsolnetworks.com</strong><Arrow /></a><a href="tel:+2348131594749"><span>GIVE US A CALL</span><strong>+234 813 159 4749</strong><Arrow /></a><p>Monday – Friday · 8am – 5pm</p></div></div></section>
+ </main><footer><div className="container"><div className="footer-top"><a className="wordmark" href="#home" aria-label="Chapsol Networks home"><Image className="brand-logo" src="/logo.png" alt="Chapsol Networks" width={180} height={59} priority /></a><p>Connecting ideas.<br />Building possibilities.</p><a href="https://www.instagram.com/chapsol.networks/" target="_blank" rel="noopener noreferrer" className="text-link light">Find us on Instagram <Arrow /></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Chapsol Networks. All rights reserved.</span><div><a href="#services">Solutions</a><a href="#products">Products</a><a href="#about">About us</a><a href="#contact">Contact</a></div><a href="#home">Back to top ↑</a></div></div></footer></>;
 }

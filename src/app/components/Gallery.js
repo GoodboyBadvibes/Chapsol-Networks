@@ -32,7 +32,7 @@ const gallery =
         <div className={' '+ style.gallText}>
           <div>
             <h1 className={style.header + ' text-standard sm:text-start text-center pb-10'}>Gallery</h1>
-            <h1 className={style.subHeader + ' sm:text-start text-center pb-10'}>Where and who we've met</h1>
+            <h1 className={style.subHeader + ' sm:text-start text-center pb-10'}>Where and who we&apos;ve met</h1>
             <h1 className={style.content}>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nemo neque, illum similique necessitatibus blanditiis tenetur voluptates, reprehenderit, modi nesciunt voluptas eligendi nihil saepe eos error eum? Facere eaque quibusdam perspiciatis vitae tempore nihil atque vel.</h1>
           </div>
           <div className='  sm:text-start text-center mt-12 items-start ' >
@@ -46,8 +46,8 @@ const gallery =
         <div className={' '+ style.image} style={{}}>
           <div className={' flex justify-between items-center '+ style.gallScroll} id='gallScroll' style={{overflowX:'scroll'}}>
           {
-            gallery.map((pic)=>(
-              <Image src={pic.image} width={2500} height={800} style={{scrollSnapAlign:'end'}}/>
+            gallery.map((pic,index)=>(
+              <Image key={index} alt="Workspace gallery" src={pic.image} width={2500} height={800} style={{scrollSnapAlign:'end'}}/>
             ))
           }
           </div>
